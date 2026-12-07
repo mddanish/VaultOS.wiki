@@ -46,13 +46,14 @@ Set a password (min 8 characters) to require a login. The login user defaults to
 
 ## Harden desktop
 
-Sets webtop's `HARDEN_DESKTOP`. The desktop user loses `sudo`, terminals and "open with" tools, and browser file transfers are off. The list shows `(hardened)`. Admins can still use the TUI shell, which runs through the Docker API (`exec`).
+Sets webtop's `HARDEN_DESKTOP`. The desktop user loses `sudo`, terminals and "open with" tools, and browser file transfers are off. The list shows `(hardened)`. Admins can still use the TUI and web shell, which runs through the Docker API (`exec`).
 
 ## GPU acceleration
 
 Passes the host's `/dev/dri` into the container for hardware graphics and video. Needs a Linux host with an Intel or AMD GPU. NVIDIA needs the NVIDIA Container Toolkit and is not covered. Creation fails with a clear message if `/dev/dri` is missing. The list shows `(gpu)`.
 
-## Advanced (TUI only, Persistent mode)
+## Advanced (Persistent mode)
 
 * **Custom username**: replaces the default `abc`. Lowercase letters, digits, `_` and `-`. `abc` and `root` are reserved. The account has no password (locked) and has passwordless `sudo`. VaultOS builds a `vaultos-custom-*` image and patches the init scripts for the new user.
 * **Home folder mapping**: maps a folder on your computer as the user's home.
+* In the web, turn on *Advanced options* in the create form; both fields are then required.
