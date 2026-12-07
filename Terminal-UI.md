@@ -10,6 +10,7 @@ The table lists every container VaultOS created: ID, name, status, OS, desktop, 
 * CPU and memory are sampled every 5 seconds.
 * Names show `(hardened)` and `(gpu)` when those options are on.
 * Use the arrow keys to select a container.
+* The status bar shows the Docker version, host OS, CPUs and memory, container counts, and the number and size of downloaded VaultOS images (updated every 30 seconds and when the image manager closes).
 
 ## Keys and buttons
 
@@ -51,7 +52,13 @@ All options are described in [Desktop Options](Desktop-Options).
 
 ## Image manager (`i`)
 
-* **Installed** tab: VaultOS images (webtop and `vaultos-custom-*`), their size and whether a container uses them. Remove one image, or *Remove unused* to free disk space. Images that a container uses are kept.
-* **Store** tab: every webtop OS / desktop for this machine and its status. *Download / Update* pulls the selected image. *Update All* pulls every downloaded desktop again.
+* **Installed** tab: VaultOS images (webtop, Kali Linux and `vaultos-custom-*`), their size and whether a container uses them. Remove one image, or *Remove unused* to free disk space. Images that a container uses are kept.
+* **App Store** tab: every OS / desktop for this machine (webtop and Kali Linux), in three lists:
+  * *Downloaded*: desktops on this machine, with size, *in use*, and *update available* or *up to date*.
+  * *Available*: desktops not downloaded yet.
+  * *Updates*: downloaded desktops with a newer image in the registry. The check runs when the tab opens and when you press *Check Updates*.
+
+  *Download* / *Update* pulls the selected desktop. *Update All* pulls every desktop in *Updates*. *Remove* deletes a downloaded desktop that no container uses. A download shows a progress bar with a percentage.
+* The create wizard also shows a progress bar with a percentage when it must download the image first.
 
 Running containers keep the old image until you create them again.
